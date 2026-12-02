@@ -1,0 +1,296 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070a0e">
+  <title>SH4D // Network Intelligence</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="shell">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="sigil">S</div>
+      <div>
+        <div class="brandname">SH4D <span>NETWORK INTELLIGENCE</span></div>
+        <div class="sub">AI-POWERED TRAFFIC ANALYSIS // LOCAL NODE</div>
+      </div>
+    </div>
+    <div class="status" id="connectionStatus">
+      <i></i><span id="headerStatus">INITIALIZING LINK</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">PERSONAL NETWORK LEARNING SYSTEM</div>
+        <h1>Network <em>Intelligence</em></h1>
+        <p>Monitor network behavior. Learn your traffic rhythm. Detect anomalies. Make smarter decisions.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="trainBtn">⟡ RETRAIN AI MODEL</button>
+        <a class="export" href="/api/export">↓ EXPORT DATASET</a>
+      </div>
+    </section>
+
+    <section class="metrics">
+      <article class="metric">
+        <div class="metric-label">DOWNLOAD</div>
+        <div class="metric-value" id="download">0.00 <small>Mbps</small></div>
+        <div class="metric-foot">CURRENT THROUGHPUT</div>
+        <div class="meter"><span id="downMeter"></span></div>
+      </article>
+      <article class="metric">
+        <div class="metric-label">UPLOAD</div>
+        <div class="metric-value" id="upload">0.00 <small>Mbps</small></div>
+        <div class="metric-foot">CURRENT THROUGHPUT</div>
+        <div class="meter purple"><span id="upMeter"></span></div>
+      </article>
+      <article class="metric">
+        <div class="metric-label">OBSERVATIONS</div>
+        <div class="metric-value" id="samples">0</div>
+        <div class="metric-foot">LOCAL DATABASE RECORDS</div>
+        <div class="metric-note">2-second sampling interval</div>
+      </article>
+      <article class="metric">
+        <div class="metric-label">AI ENGINE</div>
+        <div class="metric-value status-value" id="aiStatus">COLLECTING</div>
+        <div class="metric-foot">PERSONALIZED MODEL</div>
+        <div class="metric-note" id="modelNote">Building baseline</div>
+      </article>
+      <article class="metric">
+        <div class="metric-label">INTERNET LINK</div>
+        <div class="metric-value status-value" id="connectionValue">CHECKING</div>
+        <div class="metric-foot">REACHABILITY PROBE</div>
+        <div class="metric-note" id="onlineRate">Waiting for probe</div>
+      </article>
+    </section>
+
+    <section class="section-heading">
+      <div>
+        <div class="eyebrow">01 // LIVE TELEMETRY</div>
+        <h2>Network monitoring</h2>
+      </div>
+      <span class="live-tag"><i></i> LIVE STREAM</span>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel chart-panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">BANDWIDTH MONITOR</div>
+            <h3>Traffic stream</h3>
+          </div>
+          <div class="legend">
+            <span class="down-key">● DOWNLOAD</span>
+            <span class="up-key">● UPLOAD</span>
+          </div>
+        </div>
+        <canvas id="trafficChart"></canvas>
+        <div class="chart-foot">
+          <span>RECENT NETWORK SAMPLES</span>
+          <span id="chartStatus">AWAITING DATA</span>
+        </div>
+      </article>
+
+      <article class="panel behavior-panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">MACHINE LEARNING</div>
+            <h3>Behavior analysis</h3>
+          </div>
+          <div class="brain">✳</div>
+        </div>
+        <div class="latency-row">
+          <span>LATEST PROBE LATENCY</span>
+          <strong id="latencyValue">—</strong>
+        </div>
+        <div class="learning-state" id="learningState">Waiting for observations</div>
+        <p class="muted" id="learningExplanation">The AI is learning your personal network baseline.</p>
+        <div class="divider"></div>
+        <div class="pattern-title">BUSIEST OBSERVED HOURS</div>
+        <div id="patterns" class="patterns">Collecting data...</div>
+        <div class="anomaly" id="anomaly">AI STATUS: WAITING</div>
+        <p class="muted small" id="modelMeta">Model information will appear here.</p>
+        <p class="muted small" id="retrainHint">Collecting new observations.</p>
+      </article>
+    </section>
+
+    <section class="section-heading">
+      <div>
+        <div class="eyebrow">02 // MODEL PERFORMANCE</div>
+        <h2>AI evaluation center</h2>
+      </div>
+      <span class="section-tag">ISOLATION FOREST</span>
+    </section>
+
+    <section class="metrics eval-metrics">
+      <article class="metric">
+        <div class="metric-label">TRAINING RUNS</div>
+        <div class="metric-value" id="trainingRuns">0</div>
+        <div class="metric-foot">RECORDED MODEL BUILDS</div>
+      </article>
+      <article class="metric">
+        <div class="metric-label">PREDICTIONS</div>
+        <div class="metric-value" id="predictionTotal">0</div>
+        <div class="metric-foot">SAVED AI DECISIONS</div>
+      </article>
+      <article class="metric">
+        <div class="metric-label">ANOMALIES FLAGGED</div>
+        <div class="metric-value warning-value" id="predictionAnomalies">0</div>
+        <div class="metric-foot">SAVED ANOMALY PREDICTIONS</div>
+      </article>
+      <article class="metric">
+        <div class="metric-label">ANOMALY SHARE</div>
+        <div class="metric-value" id="predictionRate">0%</div>
+        <div class="metric-foot">OF SAVED PREDICTIONS</div>
+      </article>
+      <article class="metric">
+        <div class="metric-label">AVERAGE SCORE</div>
+        <div class="metric-value compact-value" id="averageScore">—</div>
+        <div class="metric-foot">ISOLATION FOREST SCORE</div>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">MODEL DEVELOPMENT</div>
+            <h3>Training history</h3>
+          </div>
+          <span class="section-tag">LATEST 10</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>TRAINED AT</th>
+                <th>SAMPLES</th>
+                <th>FLAGGED</th>
+                <th>RATE</th>
+              </tr>
+            </thead>
+            <tbody id="trainingHistory">
+              <tr><td colspan="4" class="empty">No training runs recorded yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small">Training anomaly rates are in-sample diagnostics, not model accuracy.</p>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">LIVE INFERENCE</div>
+            <h3>Prediction stream</h3>
+          </div>
+          <span class="live-tag">RECENT</span>
+        </div>
+        <div id="predictionFeed" class="prediction-feed">
+          <div class="empty">No saved predictions yet.</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section-heading">
+      <div>
+        <div class="eyebrow">03 // DATA INTELLIGENCE</div>
+        <h2>Dataset laboratory</h2>
+      </div>
+      <span class="section-tag">LOCAL SQLITE DATABASE</span>
+    </section>
+
+    <section class="metrics dataset-metrics">
+      <article class="metric">
+        <div class="metric-label">TOTAL RECORDS</div>
+        <div class="metric-value" id="datasetTotal">0</div>
+        <div class="metric-foot">OBSERVATIONS STORED</div>
+      </article>
+      <article class="metric">
+        <div class="metric-label">ONLINE RECORDS</div>
+        <div class="metric-value" id="datasetOnline">0</div>
+        <div class="metric-foot">REACHABLE OBSERVATIONS</div>
+      </article>
+      <article class="metric">
+        <div class="metric-label">OFFLINE RECORDS</div>
+        <div class="metric-value warning-value" id="datasetOffline">0</div>
+        <div class="metric-foot">RECORDED INTERRUPTIONS</div>
+      </article>
+      <article class="metric">
+        <div class="metric-label">AVG DOWNLOAD</div>
+        <div class="metric-value" id="datasetAvgDown">0.00 <small>Mbps</small></div>
+        <div class="metric-foot">HISTORICAL AVERAGE</div>
+      </article>
+      <article class="metric">
+        <div class="metric-label">PEAK DOWNLOAD</div>
+        <div class="metric-value" id="datasetPeakDown">0.00 <small>Mbps</small></div>
+        <div class="metric-foot">HISTORICAL MAXIMUM</div>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">TEMPORAL DISTRIBUTION</div>
+            <h3>Hourly traffic profile</h3>
+          </div>
+        </div>
+        <canvas id="hourlyChart"></canvas>
+        <div class="chart-foot">
+          <span>AVERAGE DOWNLOAD / HOUR</span>
+          <span>24-HOUR PROFILE</span>
+        </div>
+      </article>
+
+      <article class="panel dataset-details">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">DATABASE ANALYSIS</div>
+            <h3>Dataset details</h3>
+          </div>
+          <div class="brain">◈</div>
+        </div>
+        <div class="detail-row"><span>Average upload</span><strong id="datasetAvgUp">—</strong></div>
+        <div class="detail-row"><span>Peak upload</span><strong id="datasetPeakUp">—</strong></div>
+        <div class="detail-row"><span>Average latency</span><strong id="datasetLatency">—</strong></div>
+        <div class="detail-row"><span>Saved predictions</span><strong id="datasetPredictions">0</strong></div>
+        <div class="detail-row"><span>Training records</span><strong id="datasetTraining">0</strong></div>
+        <div class="divider"></div>
+        <div class="detail-label">FIRST OBSERVATION</div>
+        <div class="detail-date" id="firstRecord">—</div>
+        <div class="detail-label">LATEST OBSERVATION</div>
+        <div class="detail-date" id="lastRecord">—</div>
+      </article>
+    </section>
+
+    <section class="section-heading">
+      <div>
+        <div class="eyebrow">04 // DECISION SUPPORT</div>
+        <h2>Optimization recommendations</h2>
+      </div>
+      <span class="section-tag">ADVISORY MODE</span>
+    </section>
+
+    <section class="panel recommendations">
+      <div id="recommendations" class="rec-list">
+        <div class="empty">Waiting for network observations.</div>
+      </div>
+    </section>
+
+    <footer>
+      <span>SH4D // AI CLASS PROJECT</span>
+      <span>LOCAL NETWORK TELEMETRY · ADVISORY ONLY</span>
+    </footer>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
